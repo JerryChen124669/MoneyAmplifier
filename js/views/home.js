@@ -27,7 +27,7 @@ export function render(root) {
   const rerender = () => window.dispatchEvent(new HashChangeEvent('hashchange'));
   const scope = acct === 'all' ? '所有帳戶' : accountName(s, acct);
 
-  const mood = !txs.length ? "汪！來記下第一筆吧"
+  const mood = !txs.length ? "嗷嗚！來記下第一筆吧"
     : balance >= 0 ? `太棒了！這個月結餘 ${money(balance, currency)}`
     : "這個月稍微超支了，加油！";
 
