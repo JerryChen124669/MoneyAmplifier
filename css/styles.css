@@ -1,4 +1,4 @@
-/* MoneyAmplifier – minimal Morandi theme: light = dusty blue, dark = dusty purple. Change the tokens below to re-theme the whole app. */
+/* MoneyAmplifier – minimal Morandi theme: light = dusty blue, dark = dark warm grey. Change the tokens below to re-theme the whole app. */
 @font-face {
   font-family: 'Nunito';
   font-style: normal;
@@ -29,16 +29,16 @@
 /* dark theme: follows the phone unless the user picked light/dark (data-theme on <html>, see js/theme.js) */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #8e8196; --surface: #6f647b; --text: #fbf8fd; --muted: #eee7f4; --line: #8a7f97;
-    --brand: #e6dcf3; --brand-soft: #82768f; --on-brand: #4a4057; --brand-rgb: 230, 220, 243;
-    --income: #c6e5d2; --expense: #ffcbbf; --danger: #ffbcbc;
+    --bg: #272522; --surface: #312e2a; --text: #ebe5dc; --muted: #a39b90; --line: #46423c;
+    --brand: #c0aa97; --brand-soft: #413b35; --on-brand: #272522; --brand-rgb: 192, 170, 151;
+    --income: #a2bca9; --expense: #d3a199; --danger: #d89b92;
     --shadow: none; color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #8e8196; --surface: #6f647b; --text: #fbf8fd; --muted: #eee7f4; --line: #8a7f97;
-  --brand: #e6dcf3; --brand-soft: #82768f; --on-brand: #4a4057; --brand-rgb: 230, 220, 243;
-  --income: #c6e5d2; --expense: #ffcbbf; --danger: #ffbcbc;
+  --bg: #272522; --surface: #312e2a; --text: #ebe5dc; --muted: #a39b90; --line: #46423c;
+  --brand: #c0aa97; --brand-soft: #413b35; --on-brand: #272522; --brand-rgb: 192, 170, 151;
+  --income: #a2bca9; --expense: #d3a199; --danger: #d89b92;
   --shadow: none; color-scheme: dark;
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
