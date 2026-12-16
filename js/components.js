@@ -19,7 +19,8 @@ export function accountPicker(onChange, { label = '帳戶' } = {}) {
   const sel = activeAccount();
   const chip = (id, text) => h('button', { class: `chip ${sel === id ? 'on' : ''}`, 'aria-pressed': sel === id ? 'true' : 'false', onClick: () => { ui.account = id; onChange(); } }, text);
   return h('div', { class: 'acct-picker', role: 'group', 'aria-label': label },
-    chip('all', '所有帳戶'), getState().accounts.map((a) => chip(a.id, a.name)));
+    chip('all', '所有帳戶'), getState().accounts.map((a) => chip(a.id, a.name)),
+    h('a', { class: 'chip chip-add', href: '#/accounts', 'aria-label': '新增或管理帳戶' }, '＋ 帳戶'));
 }
 export function currentPeriod() {
   return periodKeyFor(today(), getState().settings.startDay);
@@ -103,7 +104,7 @@ export function accountField(f, { label = '帳戶', onChange = null } = {}) {
   sync();
   return h('div', { class: 'stack' },
     h('label', { class: 'field' }, label, input, h('datalist', { id: listId }, s.accounts.map((a) => h('option', { value: a.name })))),
-    s.accounts.length ? h('div', { class: 'chips' }, chips) : null);
+    s.accounts.length ? h('div', { class: 'chips' }, chips, h('a', { class: 'chip chip-add', href: '#/accounts', 'aria-label': '新增或管理帳戶' }, '＋ 管理')) : null);
 }
 
 /** How it was paid: Cash / Transfer / Credit card (income: Cash / Transfer). Uses f.method; tap the chosen one again to clear it. */

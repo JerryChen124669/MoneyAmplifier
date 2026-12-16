@@ -49,7 +49,8 @@ export function render(root) {
       return h('div', { class: 'tx' },
         h('div', { class: 'grow' }, h('div', { class: 'name' }, a.name)),
         h('div', { class: `amt ${bal < 0 ? 'expense' : ''}` }, money(bal, currency)));
-    })));
+    }),
+    h('a', { href: '#/accounts', style: 'display:inline-block;margin-top:6px' }, '＋ 新增或管理帳戶')));
 
   // where the money is
   const byType = {};
@@ -122,18 +123,17 @@ export function render(root) {
   }
 
   // inputs that feed the net worth
-  const openings = s.accounts.map((a) => ({ id: a.id, el: h('input', { type: 'number', inputmode: 'decimal', step: 'any', value: a.opening }) }));
   const debts = h('input', { type: 'number', inputmode: 'decimal', min: '0', step: 'any', value: s.profile.debts });
   root.append(h('div', { class: 'card stack' }, h('h2', {}, '計算設定'),
-    h('p', { class: 'muted', style: 'margin:0' }, '帳戶餘額 = 起始餘額 + 收入 − 支出。投資來自「投資」頁。帳戶可在設定中新增或改名。'),
-    s.accounts.map((a, i) => h('label', { class: 'field' }, `${a.name}：起始餘額（第一筆紀錄之前）`, openings[i].el)),
+    h('p', { class: 'muted', style: 'margin:0' }, '帳戶餘額 = 起始餘額 + 收入 − 支出 ± 轉帳。投資來自「投資」頁。'),
+    h('a', { href: '#/accounts' }, '新增帳戶、改名、設定各帳戶的起始餘額 →'),
     h('label', { class: 'field' }, '其他負債（貸款…；信用卡請在「信用卡」頁管理，會自動計入負債）', debts),
     h('button', {
       class: 'btn-primary btn-block',
       onClick: () => {
-        const vals = openings.map((o) => parseFloat(o.el.value || '0')), d = parseFloat(debts.value || '0');
-        if (vals.some((v) => !Number.isFinite(v)) || !(d >= 0)) return toast('請檢查數字');
-        update((st) => { openings.forEach((o, i) => { st.accounts.find((a) => a.id === o.id).opening = vals[i]; }); st.profile.debts = d; });
+        const d = parseFloat(debts.value || '0');
+        if (!(d >= 0)) return toast('請檢查數字');
+        update((st) => { st.profile.debts = d; });
         toast('已儲存！');
       },
     }, '儲存')));

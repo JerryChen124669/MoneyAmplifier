@@ -10,9 +10,10 @@ import * as wealth from './views/wealth.js';
 import * as settings from './views/settings.js';
 import * as cards from './views/cards.js';
 import * as wishlist from './views/wishlist.js';
+import * as accounts from './views/accounts.js';
 import { applyTheme, toggleTheme } from './theme.js';
 
-const routes = { home, history, add, invest, wealth, settings, cards, wishlist };
+const routes = { home, history, add, invest, wealth, settings, cards, wishlist, accounts };
 const root = document.getElementById('view');
 let cleanup = null;
 

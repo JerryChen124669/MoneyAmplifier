@@ -30,48 +30,12 @@ export function render(root) {
       h('div', { class: 'row', style: 'margin-top:10px' }, input, h('button', { onClick: add }, '新增')));
   };
 
-  // ---- accounts: cash, bank accounts, each credit card… ----
-  const accountsCard = () => {
-    const nameIn = h('input', { type: 'text', maxlength: '40', placeholder: '新增帳戶，例如：富邦銀行', style: 'margin:0' });
-    const openIn = h('input', { type: 'number', inputmode: 'decimal', step: 'any', placeholder: '起始餘額（選填）', style: 'margin:0' });
-    const add = () => {
-      const name = nameIn.value.trim();
-      if (!name) return;
-      if (s.accounts.some((a) => a.name === name)) return toast('已經存在');
-      const opening = parseFloat(openIn.value || '0');
-      update((st) => { st.accounts.push({ id: uid(), name, opening: Number.isFinite(opening) ? opening : 0 }); });
-    };
-    nameIn.addEventListener('keydown', (e) => { if (e.key === 'Enter') add(); });
-    return h('div', { class: 'card stack' }, h('h2', {}, '帳戶'),
-      h('p', { class: 'muted', style: 'margin:0' }, '你的銀行帳戶。記支出或收入時直接輸入新名稱也會自動新增，下次會出現在建議裡。付款方式（現金、轉帳、信用卡）在每筆紀錄中選擇。起始餘額在「資產」頁設定。'),
-      s.accounts.map((a) => h('div', { class: 'row', style: 'padding:6px 0;border-bottom:1px solid var(--line)' },
-        h('div', { class: 'grow' }, a.name),
-        h('button', { 'aria-label': `重新命名 ${a.name}`, onClick: () => renameAccount(a) }, '改名'),
-        h('button', { class: 'btn-danger', 'aria-label': `刪除 ${a.name}`, onClick: () => removeAccount(a) }, '×'))),
-      h('div', { class: 'stack' }, nameIn, h('div', { class: 'row' }, openIn, h('button', { onClick: add }, '新增'))));
-  };
-  function renameAccount(a) {
-    const name = (prompt('新名稱：', a.name) || '').trim();
-    if (!name || name === a.name) return;
-    if (s.accounts.some((x) => x.name === name)) return toast('已經存在');
-    update((st) => { st.accounts.find((x) => x.id === a.id).name = name; });
-  }
-  function removeAccount(a) {
-    if (s.accounts.length <= 1) return toast('至少要保留一個帳戶');
-    const target = s.accounts.find((x) => x.id !== a.id);
-    const count = s.transactions.filter((t) => t.account === a.id).length;
-    if (!confirm(count ? `刪除「${a.name}」？它的 ${count} 筆紀錄和起始餘額會移到「${target.name}」。` : `刪除「${a.name}」？`)) return;
-    update((st) => {
-      const to = st.accounts.find((x) => x.id === target.id);
-      to.opening += st.accounts.find((x) => x.id === a.id).opening;
-      st.transactions.forEach((t) => { if (t.account === a.id) t.account = target.id; if (t.toAccount === a.id) t.toAccount = target.id; });
-      st.cards.forEach((c) => { if (c.account === a.id) c.account = target.id; });
-      // a transfer that would now go from an account to itself no longer means anything
-      st.transactions = st.transactions.filter((t) => !(t.type === 'transfer' && t.toAccount && t.toAccount === t.account));
-      st.accounts = st.accounts.filter((x) => x.id !== a.id);
-      if (st.settings.lastAccount === a.id) st.settings.lastAccount = '';
-    });
-  }
+  // ---- accounts have their own page (js/views/accounts.js) ----
+  const accountsCard = () => h('a', { class: 'card card-link', href: '#/accounts' },
+    h('div', { class: 'row' },
+      h('div', { class: 'grow' }, h('div', { class: 'name' }, '帳戶管理'),
+        h('div', { class: 'muted' }, `目前有 ${s.accounts.length} 個帳戶：新增、改名、設定起始餘額、刪除`)),
+      h('span', { class: 'chev', style: 'font-size:1.8rem;color:var(--brand);font-weight:800', 'aria-hidden': 'true' }, '›')));
 
   function rename(type, oldName) {
     const name = (prompt('新名稱：', oldName) || '').trim();
