@@ -59,7 +59,7 @@ export function render(root, id) {
     const institutions = [...new Set(s.investments.map((i) => i.institution).filter(Boolean))];
     return h('div', { class: 'card stack' },
       h('h2', {}, '投入：記入投資頁'),
-      h('p', { class: 'muted', style: 'margin:0' }, '日常帳戶減少，投資增加相同金額。投資另外計算，不計入淨資產和結餘。'),
+      h('p', { class: 'muted', style: 'margin:0' }, '日常帳戶減少，投資增加相同金額。投資另外計算，不計入結餘。'),
       h('label', { class: 'field' }, '投資項目',
         h('select', { value: form.holding, onChange: (e) => { form.holding = e.target.value; draw(); } },
           h('option', { value: 'new' }, '＋ 新增投資'),

@@ -32,7 +32,7 @@ export function render(root) {
 
   const charts = [];
   root.append(h('div', { class: 'card' },
-    h('div', { class: 'muted' }, '目前淨資產（帳戶 − 負債，不含投資）'),
+    h('div', { class: 'muted' }, '目前結餘（帳戶 − 負債，不含投資）'),
     h('div', { class: `big ${now.net >= 0 ? 'income' : 'expense'}` }, money(now.net, currency)),
     prev ? h('div', { class: `muted ${now.net >= net(prev) ? 'income' : 'expense'}` },
       `${now.net >= net(prev) ? '▲' : '▼'} ${money(Math.abs(now.net - net(prev)), currency)} 對比 ${prev.month}`) : null,

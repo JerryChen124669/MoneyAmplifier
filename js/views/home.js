@@ -28,7 +28,7 @@ export function render(root) {
   const scope = acct === 'all' ? '所有帳戶' : accountName(s, acct);
 
   const mood = !txs.length ? "嗷嗚！來記下第一筆吧"
-    : balance >= 0 ? `太棒了！這個月結餘 ${money(balance, currency)}`
+    : balance >= 0 ? `太棒了！這個月多存了 ${money(balance, currency)}`
     : "這個月稍微超支了，加油！";
 
   root.append(
@@ -36,7 +36,7 @@ export function render(root) {
     accountPicker(rerender),
     h('div', { class: 'card mood' }, mood),
     h('div', { class: 'card' },
-      h('div', { class: 'muted' }, `結餘（收入 − 支出）· ${scope}`),
+      h('div', { class: 'muted' }, `本月收支（收入 − 支出）· ${scope}`),
       h('div', { class: `big ${balance >= 0 ? 'income' : 'expense'}` }, money(balance, currency)),
       h('div', { class: 'stats', style: 'margin-top:12px' },
         h('div', {}, h('span', { class: 'muted' }, '收入'), h('b', { class: 'income' }, money(income, currency))),
@@ -48,7 +48,7 @@ export function render(root) {
   const nw = netWorthNow(s);
   root.append(h('a', { class: 'card nw-link', href: '#/wealth' },
     h('div', { class: 'grow' },
-      h('div', { class: 'muted' }, '淨資產 · 所有帳戶 − 負債（不含投資）'),
+      h('div', { class: 'muted' }, '結餘 · 所有帳戶 − 負債（不含投資）'),
       h('div', { class: `big ${nw.net >= 0 ? 'income' : 'expense'}` }, money(nw.net, currency)),
       nw.invest ? h('div', { class: 'muted' }, `投資 ${money(nw.invest, currency)} 另計`) : null),
     h('span', { class: 'chev', 'aria-hidden': 'true' }, '›')));

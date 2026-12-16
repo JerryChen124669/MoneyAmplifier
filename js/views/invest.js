@@ -153,7 +153,7 @@ export function render(root) {
       h('h2', {}, sell ? '贖回' : '＋ 加碼'),
       h('p', { class: 'muted', style: 'margin:0' }, sell
         ? '收到的現金會以收入記入帳戶，扣除的價值會從投資中減少。若拿回的金額比原本價值高，差額就是你的獲利。'
-        : '支付的金額會以支出從帳戶扣除並加到這項投資。投資另外計算，不計入淨資產和結餘。'),
+        : '支付的金額會以支出從帳戶扣除並加到這項投資。投資另外計算，不計入結餘。'),
       h('label', { class: 'field' }, '投資項目',
         h('select', { value: f.id, onChange: (e) => { f.id = e.target.value; draw(); } }, choices.map((i) => h('option', { value: i.id }, label(i))))),
       acctBlock(f, { label: sell ? '現金存入哪個帳戶？' : '從哪個帳戶支付？', income: sell }),
