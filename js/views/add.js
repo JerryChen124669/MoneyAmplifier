@@ -221,7 +221,7 @@ export function render(root, id) {
     else if (preset) location.hash = '#/invest';
     else {
       Object.assign(form, { amount: '', note: '', holding: 'new', hName: '', hType: 'Stock', hInst: '', hTicker: '', shares: '', removed: '' });
-      draw();
+      location.hash = '#/history'; // saved: show it in the records list
     }
   }
 
@@ -244,7 +244,7 @@ export function render(root, id) {
     toast(rec.toCard ? '已儲存！已沖銷信用卡應付帳款' : '已儲存！');
     if (existing) location.hash = '#/history';
     else if (preset === 'pay') location.hash = `#/cards/${presetHolding}`;
-    else { Object.assign(form, { amount: '', note: '' }); draw(); }
+    else { Object.assign(form, { amount: '', note: '' }); location.hash = '#/history'; }
   }
 
   function remove() {
