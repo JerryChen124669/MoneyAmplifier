@@ -27,18 +27,18 @@ export function render(root) {
     }, { silent: true });
   }
   const rows = [...getState().netWorth].sort((a, b) => a.month.localeCompare(b.month));
-  const net = (r) => r.cash + r.invest - r.debts;
+  const net = (r) => r.cash - r.debts; // investments are not part of the net figure
   const prev = rows.length >= 2 ? rows[rows.length - 2] : null;
 
   const charts = [];
   root.append(h('div', { class: 'card' },
-    h('div', { class: 'muted' }, '目前淨資產'),
+    h('div', { class: 'muted' }, '目前淨資產（帳戶 − 負債，不含投資）'),
     h('div', { class: `big ${now.net >= 0 ? 'income' : 'expense'}` }, money(now.net, currency)),
     prev ? h('div', { class: `muted ${now.net >= net(prev) ? 'income' : 'expense'}` },
       `${now.net >= net(prev) ? '▲' : '▼'} ${money(Math.abs(now.net - net(prev)), currency)} 對比 ${prev.month}`) : null,
     h('div', { class: 'stats', style: 'margin-top:12px' },
       h('div', {}, h('span', { class: 'muted' }, '帳戶'), h('b', {}, money(now.cash, currency))),
-      h('div', {}, h('span', { class: 'muted' }, '投資'), h('b', {}, money(now.invest, currency))),
+      h('div', {}, h('span', { class: 'muted' }, '投資（另計）'), h('b', {}, money(now.invest, currency))),
       h('div', {}, h('span', { class: 'muted' }, '負債'), h('b', { class: 'expense' }, money(now.debts, currency)))),
     now.cardDebt ? h('div', { class: 'muted', style: 'margin-top:10px' }, `負債中包含信用卡應付帳款 ${money(now.cardDebt, currency)}　`, h('a', { href: '#/cards' }, '查看信用卡 →')) : null));
 

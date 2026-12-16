@@ -336,7 +336,8 @@ export function cashBalance(s = state) {
 export const investTotal = (s = state) => s.investments.reduce((a, i) => a + i.amount, 0);
 export function netWorthNow(s = state) {
   const cash = cashBalance(s), invest = investTotal(s), cardDebt = cardsPayable(s), debts = s.profile.debts + cardDebt;
-  return { cash, invest, debts, cardDebt, net: cash + invest - debts };
+  // `net` leaves investments out on purpose (it is what is in the accounts minus what is owed); `total` adds them back
+  return { cash, invest, debts, cardDebt, net: cash - debts, total: cash + invest - debts };
 }
 
 // ---- credit cards ----

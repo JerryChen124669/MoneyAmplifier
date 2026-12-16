@@ -15,7 +15,8 @@ export function render(root, id) {
   const { currency } = s.settings;
   const preset = /^(buy|sell|pay|card)-/.test(id || '') ? id.split('-')[0] : null;
   const presetHolding = preset ? id.slice(preset.length + 1) : null;
-  const existing = id && !preset ? s.transactions.find((t) => t.id === id) : null;
+  const openTransfer = id === 'transfer'; // #/add/transfer opens the form on the 轉帳 tab (link from the Accounts page)
+  const existing = id && !preset && !openTransfer ? s.transactions.find((t) => t.id === id) : null;
 
   // the account is typed (or picked from the ones you used before); a new name creates the account when you save
   const acctNameOf = (id) => (s.accounts.find((a) => a.id === id) || s.accounts[0]).name;
@@ -28,6 +29,7 @@ export function render(root, id) {
     : { type: 'expense', amount: '', category: '', date: today(), note: '', accountName: acctNameOf(lastAcct), method: s.settings.lastMethod || '',
       kind: 'variable', kindTouched: false, card: lastCard, to: '', toName: '' };
   Object.assign(form, { holding: 'new', hName: '', hType: 'Stock', hInst: '', hTicker: '', shares: '', removed: '' });
+  if (openTransfer) Object.assign(form, { type: 'transfer', method: '', category: '' });
   const presetCard = preset === 'pay' || preset === 'card' ? s.cards.find((c) => c.id === presetHolding) : null;
   if (presetCard) {
     form.card = presetCard.id;
@@ -57,7 +59,7 @@ export function render(root, id) {
     const institutions = [...new Set(s.investments.map((i) => i.institution).filter(Boolean))];
     return h('div', { class: 'card stack' },
       h('h2', {}, '投入：記入投資頁'),
-      h('p', { class: 'muted', style: 'margin:0' }, '日常帳戶減少，投資增加相同金額，淨資產不變。'),
+      h('p', { class: 'muted', style: 'margin:0' }, '日常帳戶減少，投資增加相同金額。投資另外計算，不計入淨資產和結餘。'),
       h('label', { class: 'field' }, '投資項目',
         h('select', { value: form.holding, onChange: (e) => { form.holding = e.target.value; draw(); } },
           h('option', { value: 'new' }, '＋ 新增投資'),
@@ -255,6 +257,6 @@ export function render(root, id) {
     location.hash = '#/history';
   }
 
-  if (id && !preset && !existing) { root.append(h('div', { class: 'empty' }, '找不到這筆紀錄。')); return; }
+  if (id && !preset && !openTransfer && !existing) { root.append(h('div', { class: 'empty' }, '找不到這筆紀錄。')); return; }
   draw();
 }

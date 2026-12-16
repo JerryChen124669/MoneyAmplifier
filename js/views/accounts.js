@@ -21,6 +21,13 @@ export function render(root) {
     h('div', { class: 'big' }, money(sum(s.accounts, (a) => accountBalance(s, a.id)), currency)),
     h('p', { class: 'muted', style: 'margin:8px 0 0' }, '帳戶餘額 = 起始餘額 + 收入 − 支出 ± 轉帳。刷信用卡不會動到帳戶，繳款時才會扣。')));
 
+  // ---- move money between accounts ----
+  root.append(h('a', { class: 'card card-link', href: '#/add/transfer' },
+    h('div', { class: 'row' },
+      h('div', { class: 'grow' }, h('div', { class: 'name' }, '帳戶之間轉錢'),
+        h('div', { class: 'muted' }, '例如從薪轉帳戶轉到現金：轉出的帳戶減少、轉入的增加，不算收入或支出')),
+      h('span', { class: 'chev', style: 'font-size:1.8rem;color:var(--brand);font-weight:800', 'aria-hidden': 'true' }, '›'))));
+
   // ---- one card per account ----
   root.append(h('div', { class: 'card' }, h('h2', {}, '我的帳戶'),
     s.accounts.map((a) => accountRow(s, a, count(a.id)))));

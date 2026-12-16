@@ -48,8 +48,9 @@ export function render(root) {
   const nw = netWorthNow(s);
   root.append(h('a', { class: 'card nw-link', href: '#/wealth' },
     h('div', { class: 'grow' },
-      h('div', { class: 'muted' }, '淨資產 · 所有帳戶 + 投資 − 負債'),
-      h('div', { class: `big ${nw.net >= 0 ? 'income' : 'expense'}` }, money(nw.net, currency))),
+      h('div', { class: 'muted' }, '淨資產 · 所有帳戶 − 負債（不含投資）'),
+      h('div', { class: `big ${nw.net >= 0 ? 'income' : 'expense'}` }, money(nw.net, currency)),
+      nw.invest ? h('div', { class: 'muted' }, `投資 ${money(nw.invest, currency)} 另計`) : null),
     h('span', { class: 'chev', 'aria-hidden': 'true' }, '›')));
 
   // shortcuts: credit cards (what is owed / next bill) and the wish list
