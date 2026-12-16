@@ -184,7 +184,7 @@ export function txRow(t) {
   const sub = [cardRec ? cardRec.name : accountName(getState(), t.account), methodLabel(t.method), txNote(t)].filter(Boolean).join(' · ');
   return h('a', { class: 'tx', href: `#/add/${t.id}` },
     h('div', { class: 'grow' },
-      h('div', { class: 'name' }, t.category || '未分類'),
+      h('div', { class: 'name' }, (t.category || '未分類') + (t.sub ? ` › ${t.sub}` : '')),
       h('div', { class: 'muted' }, sub)),
     h('div', { class: `amt ${t.type}` }, sign + money(t.amount, currency)));
 }

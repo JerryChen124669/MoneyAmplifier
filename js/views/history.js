@@ -12,12 +12,13 @@ export function render(root) {
   const { currency, startDay } = s.settings;
   const { start, end } = periodRange(activePeriod(), startDay);
   const inPeriod = s.transactions.filter((t) => t.date >= start && t.date < end && inAccount(t));
-  const filter = { q: '', type: 'all', cat: 'all', group: 'date' };
+  const filter = { q: '', type: 'all', cat: 'all', sub: 'all', group: 'date' };
 
   const chartBox = h('div');
   const summary = h('div');
   const list = h('div');
-  const catSelect = h('select', { 'aria-label': '類別', style: 'margin:0', onChange: (e) => { filter.cat = e.target.value; paint(); } });
+  const catSelect = h('select', { 'aria-label': '類別', style: 'margin:0', onChange: (e) => { filter.cat = e.target.value; filter.sub = 'all'; fillSubs(); paint(); } });
+  const subSelect = h('select', { 'aria-label': '小分類', style: 'margin:0', onChange: (e) => { filter.sub = e.target.value; paint(); } });
   let chart = null;
 
   const categoryOptions = () => {
@@ -33,14 +34,26 @@ export function render(root) {
     if (filter.cat !== 'all' && !opts.includes(filter.cat)) filter.cat = 'all';
     catSelect.replaceChildren(h('option', { value: 'all' }, '所有類別'), ...opts.map((c) => h('option', { value: c }, c)));
     catSelect.value = filter.cat;
+    fillSubs();
+  }
+  // the small categories of the chosen category (saved ones + any used in this period); hidden when there are none
+  function fillSubs() {
+    const defined = [].concat(...['expense', 'income'].map((ty) => (s.subcategories && s.subcategories[ty] && s.subcategories[ty][filter.cat]) || []));
+    const used = inPeriod.filter((t) => t.category === filter.cat && t.sub).map((t) => t.sub);
+    const opts = filter.cat === 'all' ? [] : [...new Set([...defined, ...used])];
+    if (filter.sub !== 'all' && !opts.includes(filter.sub)) filter.sub = 'all';
+    subSelect.style.display = opts.length ? '' : 'none';
+    subSelect.replaceChildren(h('option', { value: 'all' }, '所有小分類'), ...opts.map((c) => h('option', { value: c }, c)));
+    subSelect.value = filter.sub;
   }
 
   function paint() {
     const q = filter.q.trim().toLowerCase();
     const byType = inPeriod
       .filter((t) => filter.type === 'all' || t.type === filter.type)
-      .filter((t) => !q || `${t.category} ${t.note}`.toLowerCase().includes(q));
+      .filter((t) => !q || `${t.category} ${t.sub || ''} ${t.note}`.toLowerCase().includes(q));
     const rows = byType.filter((t) => filter.cat === 'all' || t.category === filter.cat)
+      .filter((t) => filter.sub === 'all' || t.sub === filter.sub)
       .sort((a, b) => b.date.localeCompare(a.date));
 
     // doughnut: composition of the selected type (ignores the category filter so all slices show)
@@ -120,6 +133,7 @@ export function render(root) {
           onChange: (e) => { filter.type = e.target.value; fillCategories(); paint(); },
         }, h('option', { value: 'all' }, '所有類型'), h('option', { value: 'expense' }, '支出'), h('option', { value: 'income' }, '收入'), h('option', { value: 'transfer' }, '轉帳')),
         catSelect),
+      subSelect,
       h('div', { class: 'segmented' }, groupButtons)),
     chartBox, summary, list);
 

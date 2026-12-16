@@ -10,25 +10,12 @@ const CURRENCIES = ['TWD', 'USD', 'EUR', 'JPY', 'GBP', 'CNY', 'HKD', 'SGD', 'KRW
 export function render(root) {
   const s = getState();
 
-  const categoryCard = (type, label) => {
-    const input = h('input', { type: 'text', maxlength: '40', placeholder: '新增類別，例如：🐶 寵物', style: 'margin:0' });
-    const add = () => {
-      const name = input.value.trim();
-      if (!name) return;
-      if (s.categories[type].includes(name)) return toast('已經存在');
-      update((st) => st.categories[type].push(name));
-    };
-    input.addEventListener('keydown', (e) => { if (e.key === 'Enter') add(); });
-    return h('div', { class: 'card' }, h('h2', {}, label),
-      s.categories[type].map((c) => h('div', { class: 'row', style: 'padding:6px 0;border-bottom:1px solid var(--line)' },
-        h('div', { class: 'grow' }, c),
-        // the Investment category is what links purchases to the Invest page, so it stays fixed
-        (c === INVEST_CATEGORY && type === 'expense') || (c === INVEST_OUT_CATEGORY && type === 'income')
-          ? h('span', { class: 'muted' }, '與投資頁連動')
-          : [h('button', { 'aria-label': `重新命名 ${c}`, onClick: () => rename(type, c) }, '改名'),
-            h('button', { class: 'btn-danger', 'aria-label': `刪除 ${c}`, onClick: () => removeCat(type, c) }, '×')])),
-      h('div', { class: 'row', style: 'margin-top:10px' }, input, h('button', { onClick: add }, '新增')));
-  };
+  // ---- categories (and the small categories under them) have their own page (js/views/categories.js) ----
+  const categoriesCard = () => h('a', { class: 'card card-link', href: '#/categories' },
+    h('div', { class: 'row' },
+      h('div', { class: 'grow' }, h('div', { class: 'name' }, '類別管理'),
+        h('div', { class: 'muted' }, `支出 ${s.categories.expense.length} 個、收入 ${s.categories.income.length} 個類別：新增、改名、排序、刪除，還能加小分類`)),
+      h('span', { class: 'chev', style: 'font-size:1.8rem;color:var(--brand);font-weight:800', 'aria-hidden': 'true' }, '›')));
 
   // ---- accounts have their own page (js/views/accounts.js) ----
   const accountsCard = () => h('a', { class: 'card card-link', href: '#/accounts' },
@@ -36,20 +23,6 @@ export function render(root) {
       h('div', { class: 'grow' }, h('div', { class: 'name' }, '帳戶管理'),
         h('div', { class: 'muted' }, `目前有 ${s.accounts.length} 個帳戶：新增、改名、設定起始餘額、刪除`)),
       h('span', { class: 'chev', style: 'font-size:1.8rem;color:var(--brand);font-weight:800', 'aria-hidden': 'true' }, '›')));
-
-  function rename(type, oldName) {
-    const name = (prompt('新名稱：', oldName) || '').trim();
-    if (!name || name === oldName) return;
-    if (s.categories[type].includes(name)) return toast('已經存在');
-    update((st) => {
-      st.categories[type] = st.categories[type].map((c) => (c === oldName ? name : c));
-      st.transactions.forEach((t) => { if (t.type === type && t.category === oldName) t.category = name; });
-    });
-  }
-  function removeCat(type, name) {
-    if (!confirm(`移除「${name}」？過去的紀錄會保留原標籤。`)) return;
-    update((st) => { st.categories[type] = st.categories[type].filter((c) => c !== name); });
-  }
 
   function importFile(file) {
     if (!file) return;
@@ -91,8 +64,7 @@ export function render(root) {
           },
         }))),
     accountsCard(),
-    categoryCard('expense', '支出類別'),
-    categoryCard('income', '收入類別'),
+    categoriesCard(),
     h('div', { class: 'card stack' }, h('h2', {}, '你的資料'),
       h('p', { class: 'muted', style: 'margin:0' }, '資料只存在這台裝置的瀏覽器裡。請定期匯出備份，尤其是在清除瀏覽器資料之前。'),
       h('button', { class: 'btn-block', onClick: () => download(`moneyamplifier-backup-${today()}.json`, exportJSON()) }, '匯出備份 (JSON)'),

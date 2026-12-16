@@ -24,10 +24,10 @@ export function render(root, id) {
   const lastCard = s.cards.some((c) => c.id === s.settings.lastCard) ? s.settings.lastCard : (s.cards[0] || {}).id || '';
   const form = existing
     ? { ...existing, amount: String(existing.amount), accountName: acctNameOf(existing.account), method: existing.method || '',
-      kind: existing.kind || defaultKind(s, existing.category), card: existing.card || '', kindTouched: true,
+      kind: existing.kind || defaultKind(s, existing.category), card: existing.card || '', kindTouched: true, sub: existing.sub || '',
       to: existing.toCard ? `c:${existing.toCard}` : existing.toAccount ? `a:${existing.toAccount}` : '', toName: '' }
     : { type: 'expense', amount: '', category: '', date: today(), note: '', accountName: acctNameOf(lastAcct), method: s.settings.lastMethod || '',
-      kind: 'variable', kindTouched: false, card: lastCard, to: '', toName: '' };
+      kind: 'variable', kindTouched: false, card: lastCard, to: '', toName: '', sub: '' };
   Object.assign(form, { holding: 'new', hName: '', hType: 'Stock', hInst: '', hTicker: '', shares: '', removed: '' });
   if (openTransfer) Object.assign(form, { type: 'transfer', method: '', category: '' });
   const presetCard = preset === 'pay' || preset === 'card' ? s.cards.find((c) => c.id === presetHolding) : null;
@@ -116,8 +116,32 @@ export function render(root, id) {
         : '轉出帳戶減少、轉入帳戶增加相同金額，不算收入也不算支出。'));
   }
 
+  // optional small category under the chosen category; tap the chosen one again to clear it, or add a new one on the spot
+  function subPicker() {
+    const type = form.type;
+    const list = [...(((s.subcategories || {})[type] || {})[form.category] || [])];
+    if (form.sub && !list.includes(form.sub)) list.push(form.sub); // keep a since-deleted one visible
+    const input = h('input', { type: 'text', maxlength: '40', placeholder: `在「${form.category}」底下新增小分類`, style: 'margin:0' });
+    const addSub = () => {
+      const name = input.value.trim();
+      if (!name) return;
+      if (!list.includes(name)) update((st) => {
+        const m = st.subcategories[type];
+        m[form.category] = [...(m[form.category] || []), name];
+      }, { silent: true });
+      form.sub = name;
+      draw();
+    };
+    input.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); addSub(); } });
+    return h('div', { class: 'stack' }, h('div', { class: 'muted' }, '小分類（選填）'),
+      list.length ? h('div', { class: 'chips' }, list.map((n) => h('button', {
+        type: 'button', class: `chip ${form.sub === n ? 'on' : ''}`, onClick: () => { form.sub = form.sub === n ? '' : n; draw(); },
+      }, n))) : null,
+      h('div', { class: 'row' }, input, h('button', { type: 'button', onClick: addSub }, '新增')));
+  }
+
   function draw() {
-    const cats = [...(s.categories[form.type] || [])];
+    const cats =[...(s.categories[form.type] || [])];
     if (form.category && !cats.includes(form.category)) cats.push(form.category); // keep a since-deleted category visible
     const amountEl = h('input', {
       class: 'amount-input', type: 'text', inputmode: 'decimal', placeholder: '0', value: form.amount, 'aria-label': isSell() ? '收到的金額' : '金額',
@@ -128,7 +152,7 @@ export function render(root, id) {
         class: form.type === t ? 'on' : '',
         onClick: () => {
           if (form.type === t) return;
-          form.type = t; form.category = '';
+          form.type = t; form.category = ''; form.sub = '';
           if (t !== 'expense' && form.method === 'card') form.method = '';
           if (t === 'transfer') form.method = '';
           draw();
@@ -158,11 +182,12 @@ export function render(root, id) {
           ? h('div', { class: 'muted' }, `帳單由「${accountName(s, payCard.account)}」繳款，繳款前不會動到帳戶餘額。`)
           : accountField(form, { label: expense ? '從哪個帳戶支付？' : '存入哪個帳戶？' }),
         expense ? null : methodField(form, { income: true, label: '怎麼收到？' })),
-      h('div', { class: 'card' }, h('h2', {}, '類別'),
+      h('div', { class: 'card stack' }, h('h2', {}, '類別'),
         h('div', { class: 'chips' }, cats.map((c) => h('button', {
           class: `chip ${form.category === c ? 'on' : ''}`,
-          onClick: () => { form.category = c; if (!form.kindTouched) form.kind = defaultKind(s, c); draw(); },
-        }, c)))),
+          onClick: () => { if (form.category !== c) form.sub = ''; form.category = c; if (!form.kindTouched) form.kind = defaultKind(s, c); draw(); },
+        }, c)), h('a', { class: 'chip chip-add', href: '#/categories', 'aria-label': '編輯類別' }, '＋ 編輯類別')),
+        form.category && !isBuy() && !isSell() ? subPicker(cats) : null),
       expense && !isBuy() ? h('div', { class: 'card' }, h('h2', {}, '支出性質'),
         h('div', { class: 'chips' }, KINDS.map((k) => h('button', {
           class: `chip ${form.kind === k.id ? 'on' : ''}`, onClick: () => { form.kind = k.id; form.kindTouched = true; draw(); },
@@ -187,6 +212,7 @@ export function render(root, id) {
     if (!cardRec && !form.accountName.trim()) return toast('請輸入或選擇帳戶');
     const record = { id: existing ? existing.id : uid(), type: form.type, amount, category: form.category, date: form.date, note: form.note.trim(), method: form.method };
     if (cardRec) record.card = cardRec.id;
+    if (form.sub && !isBuy() && !isSell()) record.sub = form.sub;
     if (form.type === 'expense' && !isBuy()) record.kind = form.kind;
     let link = null;
     if (isBuy()) {

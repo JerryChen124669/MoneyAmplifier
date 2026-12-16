@@ -81,6 +81,8 @@ svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width:
 .card { background: var(--surface); border-radius: var(--radius); padding: 18px; margin-bottom: 12px; border: 1px solid var(--line); }
 .card h2 { margin: 0 0 10px; font-size: .78rem; font-weight: 700; color: var(--muted); letter-spacing: .06em; text-transform: uppercase; }
 .row { display: flex; align-items: center; gap: 10px; }
+.row > button { white-space: nowrap; flex-shrink: 0; }
+.row > input { min-width: 0; }
 .grow { flex: 1; min-width: 0; }
 .muted { color: var(--muted); font-size: .85rem; }
 .income { color: var(--income); } .expense { color: var(--expense); }

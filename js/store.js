@@ -66,6 +66,9 @@ export const defaults = () => ({
       '👕 購物', '💊 醫療', '📚 學習', '🎁 禮物', '✈️ 旅遊', INVEST_CATEGORY, CARD_INTEREST, '📦 其他'],
     income: ['💼 薪水', '🎯 獎金', INTEREST, INVEST_OUT_CATEGORY, '💰 其他收入'],
   },
+  // sub-categories under a category (optional): { expense: { '🍜 餐飲': ['早餐', '午餐'] }, income: {} }. An entry keeps its category and
+  // gets `sub` (one of those names), so every total / chart that groups by category keeps working.
+  subcategories: { expense: {}, income: {} },
   accounts: defaultAccounts(), // { id, name, opening }
   // credit cards: { id, name, closingDay, dueDay, apr (% per year), account (id that pays the bill), opening (already owed), limit, interestDate }
   cards: [],
@@ -92,7 +95,7 @@ const str = (v, max = 80) => String(v ?? '').slice(0, max);
 export function sanitize(raw) {
   if (!raw || typeof raw !== 'object') throw new Error('這不是 MoneyAmplifier 的備份檔。');
   const d = defaults();
-  const out = { ...d, settings: { ...d.settings, catKind: {} }, categories: { ...d.categories }, profile: { ...d.profile }, accounts: [], cards: [], wishes: [], transactions: [], investments: [], valueLog: [], netWorth: [] };
+  const out = { ...d, settings: { ...d.settings, catKind: {} }, categories: { ...d.categories }, subcategories: { expense: {}, income: {} }, profile: { ...d.profile }, accounts: [], cards: [], wishes: [], transactions: [], investments: [], valueLog: [], netWorth: [] };
 
   const s = raw.settings || {};
   if (typeof s.currency === 'string' && /^[A-Z]{3}$/.test(s.currency)) out.settings.currency = s.currency;
@@ -176,6 +179,16 @@ export function sanitize(raw) {
   if (!(raw.version >= 4) && Array.isArray(raw.categories && raw.categories.expense) && !out.categories.expense.includes(CARD_INTEREST)) {
     out.categories.expense.push(CARD_INTEREST);
   }
+  for (const t of ['expense', 'income']) {
+    const src = raw.subcategories && raw.subcategories[t];
+    if (!src || typeof src !== 'object') continue;
+    for (const [cat, list] of Object.entries(src)) {
+      const name = renameCategory(str(cat, 40));
+      if (!out.categories[t].includes(name) || !Array.isArray(list)) continue;
+      const subs = [...new Set(list.map((x) => str(x, 40).trim()).filter(Boolean))];
+      if (subs.length) out.subcategories[t][name] = subs;
+    }
+  }
   for (const t of Array.isArray(raw.transactions) ? raw.transactions : []) {
     const amount = num(t && t.amount);
     if (!t || !isDate(t.date) || !(t.type === 'expense' || t.type === 'income' || t.type === 'transfer') || !(amount > 0)) continue;
@@ -195,6 +208,7 @@ export function sanitize(raw) {
       account: accountIds.has(accountMap[t.account] || t.account) ? (accountMap[t.account] || t.account) : out.accounts[0].id, // entries from before accounts existed go to the first one
       method: METHODS.some((m) => m.id === t.method) ? t.method : (methodMap[t.account] || ''),
     };
+    if (typeof t.sub === 'string' && t.sub.trim()) rec.sub = str(t.sub, 40).trim();
     if (rec.type === 'expense') {
       if (!isTransfer(rec) && KINDS.some((k) => k.id === t.kind)) rec.kind = t.kind;
       if (cardIds.has(t.card)) { rec.card = t.card; rec.method = 'card'; }
@@ -492,12 +506,12 @@ function csv(rows) {
   return '﻿' + rows.map((r) => r.map(safe).join(',')).join('\r\n');
 }
 export function exportCSV() {
-  const rows = [['日期', '帳戶', '付款方式', '類型', '類別', '固定／浮動', '信用卡／轉入', '金額', '備註']];
+  const rows = [['日期', '帳戶', '付款方式', '類型', '類別', '小分類', '固定／浮動', '信用卡／轉入', '金額', '備註']];
   const cardName = (id) => (state.cards.find((c) => c.id === id) || { name: '' }).name;
   [...state.transactions].sort((a, b) => a.date.localeCompare(b.date))
     .forEach((t) => rows.push([
       t.date, accountName(state, t.account), methodLabel(t.method),
-      t.type === 'income' ? '收入' : t.type === 'transfer' ? '轉帳' : '支出', t.type === 'transfer' ? '' : t.category,
+      t.type === 'income' ? '收入' : t.type === 'transfer' ? '轉帳' : '支出', t.type === 'transfer' ? '' : t.category, t.sub || '',
       t.type === 'expense' && !isTransfer(t) ? KINDS.find((k) => k.id === kindOf(state, t)).label : '',
       t.type === 'transfer' ? (t.toCard ? cardName(t.toCard) + '（繳款）' : accountName(state, t.toAccount)) : cardName(t.card),
       t.amount, t.note]));
