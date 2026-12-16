@@ -16,9 +16,15 @@ const plain = (size, name) => sharp(source, { density: 384 }).resize(size, size,
 await plain(192, 'icon-192.png');
 await plain(512, 'icon-512.png');
 await plain(180, 'apple-touch-icon.png'); // iOS home screen icon
-// Maskable: Android may crop to a circle/squircle, so shrink the art to 80% inside a coloured square.
-const inner = await sharp(source, { density: 384 }).resize(410, 410, { fit: 'cover' }).png().toBuffer();
-await sharp({ create: { width: 512, height: 512, channels: 4, background: bg } })
-  .composite([{ input: inner, gravity: 'center' }]).png().toFile(path.join(dir, 'icon-maskable-512.png'));
+// Maskable: Android may crop to a circle/squircle. If icons/icon-maskable-source.png exists (art with extra margin built in) use it as is;
+// otherwise shrink the art to 80% inside a coloured square.
+const maskableSource = path.join(dir, 'icon-maskable-source.png');
+if (existsSync(maskableSource)) {
+  await sharp(maskableSource).resize(512, 512, { fit: 'cover' }).png().toFile(path.join(dir, 'icon-maskable-512.png'));
+} else {
+  const inner = await sharp(source, { density: 384 }).resize(410, 410, { fit: 'cover' }).png().toBuffer();
+  await sharp({ create: { width: 512, height: 512, channels: 4, background: bg } })
+    .composite([{ input: inner, gravity: 'center' }]).png().toFile(path.join(dir, 'icon-maskable-512.png'));
+}
 
 console.log('Icons written from', path.basename(source));
