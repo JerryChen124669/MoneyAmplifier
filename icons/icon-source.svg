@@ -1,29 +1,30 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
-  <!-- MoneyAmplifier app icon: a minimal line-art puppy with floppy ears. Replace this file (or add icon-source.png, 1024x1024), then run: npm run icons -->
+  <!-- MoneyAmplifier app icon: a minimal line-art fluffy snowball critter (Poro-style), own simplified drawing.
+       Replace this file (or add icon-source.png, 1024x1024), then run: npm run icons -->
   <rect width="512" height="512" fill="#e9dece"/>
-  <g transform="translate(0 -12)" stroke="#6e5a4a" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
-    <!-- head -->
-    <path d="M120 262 C120 190 180 156 256 156 C332 156 392 190 392 262 C392 340 336 394 256 394 C176 394 120 340 120 262 Z" fill="#f8f1e6"/>
-    <!-- floppy ears, hanging over the sides of the head -->
-    <path d="M150 178 C104 160 76 204 82 268 C86 306 112 322 134 304 C152 288 152 232 168 192 Z" fill="#e6d3bd"/>
-    <path d="M362 178 C408 160 436 204 430 268 C426 306 400 322 378 304 C360 288 360 232 344 192 Z" fill="#e6d3bd"/>
-    <!-- eyes and nose -->
-    <g stroke="none" fill="#6e5a4a">
-      <circle cx="210" cy="250" r="10.5"/>
-      <circle cx="302" cy="250" r="10.5"/>
-      <ellipse cx="256" cy="290" rx="21" ry="15"/>
+  <g transform="translate(0 -14)" stroke="#6e5a4a" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <!-- little feet -->
+    <ellipse cx="208" cy="428" rx="30" ry="22" fill="#d3ad86"/>
+    <ellipse cx="304" cy="428" rx="30" ry="22" fill="#d3ad86"/>
+    <!-- ears -->
+    <path d="M150 190 C118 150 120 104 150 88 C182 100 206 134 210 172 Z" fill="#d3ad86"/>
+    <path d="M362 190 C394 150 392 104 362 88 C330 100 306 134 302 172 Z" fill="#d3ad86"/>
+    <!-- fluffy body -->
+    <path d="M256.0 132.0 A30.2 30.2 0 0 1 308.8 142.5 A30.2 30.2 0 0 1 353.6 172.4 A30.2 30.2 0 0 1 383.5 217.2 A30.2 30.2 0 0 1 394.0 270.0 A30.2 30.2 0 0 1 383.5 322.8 A30.2 30.2 0 0 1 353.6 367.6 A30.2 30.2 0 0 1 308.8 397.5 A30.2 30.2 0 0 1 256.0 408.0 A30.2 30.2 0 0 1 203.2 397.5 A30.2 30.2 0 0 1 158.4 367.6 A30.2 30.2 0 0 1 128.5 322.8 A30.2 30.2 0 0 1 118.0 270.0 A30.2 30.2 0 0 1 128.5 217.2 A30.2 30.2 0 0 1 158.4 172.4 A30.2 30.2 0 0 1 203.2 142.5 A30.2 30.2 0 0 1 256.0 132.0 Z" fill="#fbf6ee"/>
+    <!-- tan tuft on top -->
+    <path d="M214 146 C206 118 226 104 240 92 C246 108 256 112 256 112 C256 112 266 108 272 92 C286 104 306 118 298 146 C282 138 268 140 256 148 C244 140 230 138 214 146 Z" fill="#d3ad86"/>
+    <!-- eyes -->
+    <g stroke="none">
+      <ellipse cx="204" cy="272" rx="15" ry="20" fill="#4a3d34"/>
+      <ellipse cx="308" cy="272" rx="15" ry="20" fill="#4a3d34"/>
+      <circle cx="209" cy="264" r="5.5" fill="#fbf6ee"/>
+      <circle cx="313" cy="264" r="5.5" fill="#fbf6ee"/>
+      <ellipse cx="256" cy="298" rx="13" ry="9" fill="#4a3d34"/>
+      <circle cx="162" cy="316" r="15" fill="#e0a79b" opacity=".55"/>
+      <circle cx="350" cy="316" r="15" fill="#e0a79b" opacity=".55"/>
     </g>
-    <!-- tongue, mouth -->
-    <path d="M242 330 C242 360 270 360 270 330 Z" fill="#e5a9a0" stroke-width="9"/>
-    <g fill="none">
-      <path d="M256 304 v16"/>
-      <path d="M256 320 C256 340 230 342 220 326"/>
-      <path d="M256 320 C256 340 282 342 292 326"/>
-    </g>
-    <!-- cheeks -->
-    <g stroke="none" fill="#e0a79b" opacity=".55">
-      <circle cx="184" cy="304" r="15"/>
-      <circle cx="328" cy="304" r="15"/>
-    </g>
+    <!-- big happy mouth -->
+    <path d="M214 322 C226 372 286 372 298 322 C282 330 230 330 214 322 Z" fill="#7a5a50" stroke-width="9"/>
+    <path d="M236 352 C246 366 266 366 276 352 C266 346 246 346 236 352 Z" fill="#e5a9a0" stroke="none"/>
   </g>
 </svg>
