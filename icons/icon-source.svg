@@ -1,39 +1,29 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
-  <!-- MoneyAmplifier app icon: a cute, minimal flower. Replace this file (or add icon-source.png, 1024x1024), then run: npm run icons -->
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#f4ede3"/>
-      <stop offset="1" stop-color="#e3d6c6"/>
-    </linearGradient>
-  </defs>
-  <rect width="512" height="512" fill="url(#bg)"/>
-  <g transform="translate(0 26)">
-    <!-- two small leaves -->
-    <path d="M256 330 C226 342 190 362 170 392 C206 396 244 380 256 330 Z" fill="#9fb4a0"/>
-    <path d="M256 330 C286 342 322 362 342 392 C306 396 268 380 256 330 Z" fill="#b2c4b1"/>
-    <!-- five round petals -->
-    <g fill="#dba9a2">
-      <circle cx="256" cy="154" r="66"/>
-      <circle cx="334" cy="211" r="66"/>
-      <circle cx="304" cy="302" r="66"/>
-      <circle cx="208" cy="302" r="66"/>
-      <circle cx="178" cy="211" r="66"/>
+  <!-- MoneyAmplifier app icon: a minimal line-art puppy with floppy ears. Replace this file (or add icon-source.png, 1024x1024), then run: npm run icons -->
+  <rect width="512" height="512" fill="#e9dece"/>
+  <g transform="translate(0 -12)" stroke="#6e5a4a" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+    <!-- head -->
+    <path d="M120 262 C120 190 180 156 256 156 C332 156 392 190 392 262 C392 340 336 394 256 394 C176 394 120 340 120 262 Z" fill="#f8f1e6"/>
+    <!-- floppy ears, hanging over the sides of the head -->
+    <path d="M150 178 C104 160 76 204 82 268 C86 306 112 322 134 304 C152 288 152 232 168 192 Z" fill="#e6d3bd"/>
+    <path d="M362 178 C408 160 436 204 430 268 C426 306 400 322 378 304 C360 288 360 232 344 192 Z" fill="#e6d3bd"/>
+    <!-- eyes and nose -->
+    <g stroke="none" fill="#6e5a4a">
+      <circle cx="210" cy="250" r="10.5"/>
+      <circle cx="302" cy="250" r="10.5"/>
+      <ellipse cx="256" cy="290" rx="21" ry="15"/>
     </g>
-    <!-- soft highlight on each petal -->
-    <g fill="#ebc7c0">
-      <circle cx="256" cy="136" r="34"/>
-      <circle cx="350" cy="204" r="34"/>
-      <circle cx="314" cy="316" r="34"/>
-      <circle cx="198" cy="316" r="34"/>
-      <circle cx="162" cy="204" r="34"/>
+    <!-- tongue, mouth -->
+    <path d="M242 330 C242 360 270 360 270 330 Z" fill="#e5a9a0" stroke-width="9"/>
+    <g fill="none">
+      <path d="M256 304 v16"/>
+      <path d="M256 320 C256 340 230 342 220 326"/>
+      <path d="M256 320 C256 340 282 342 292 326"/>
     </g>
-    <!-- face -->
-    <circle cx="256" cy="236" r="58" fill="#f3e3b3"/>
-    <circle cx="256" cy="236" r="58" fill="none" stroke="#e6cd8c" stroke-width="6"/>
-    <circle cx="237" cy="230" r="6" fill="#6b5a50"/>
-    <circle cx="275" cy="230" r="6" fill="#6b5a50"/>
-    <circle cx="224" cy="246" r="8" fill="#e8a99f" opacity=".65"/>
-    <circle cx="288" cy="246" r="8" fill="#e8a99f" opacity=".65"/>
-    <path d="M245 246 Q256 258 267 246" fill="none" stroke="#6b5a50" stroke-width="4.5" stroke-linecap="round"/>
+    <!-- cheeks -->
+    <g stroke="none" fill="#e0a79b" opacity=".55">
+      <circle cx="184" cy="304" r="15"/>
+      <circle cx="328" cy="304" r="15"/>
+    </g>
   </g>
 </svg>
