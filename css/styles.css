@@ -29,16 +29,16 @@
 /* dark theme: follows the phone unless the user picked light/dark (data-theme on <html>, see js/theme.js) */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #2a2733; --surface: #594a55; --text: #f1eaef; --muted: #d0bfca; --line: #77656f;
-    --brand: #cdbfe0; --brand-soft: #6b5964; --on-brand: #2a2733; --brand-rgb: 205, 191, 224;
-    --income: #b0d0bd; --expense: #f0b5a6; --danger: #f2aaaa;
+    --bg: #8e8196; --surface: #6f647b; --text: #fbf8fd; --muted: #eee7f4; --line: #8a7f97;
+    --brand: #e6dcf3; --brand-soft: #82768f; --on-brand: #4a4057; --brand-rgb: 230, 220, 243;
+    --income: #c6e5d2; --expense: #ffcbbf; --danger: #ffbcbc;
     --shadow: none; color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #2a2733; --surface: #594a55; --text: #f1eaef; --muted: #d0bfca; --line: #77656f;
-  --brand: #cdbfe0; --brand-soft: #6b5964; --on-brand: #2a2733; --brand-rgb: 205, 191, 224;
-  --income: #b0d0bd; --expense: #f0b5a6; --danger: #f2aaaa;
+  --bg: #8e8196; --surface: #6f647b; --text: #fbf8fd; --muted: #eee7f4; --line: #8a7f97;
+  --brand: #e6dcf3; --brand-soft: #82768f; --on-brand: #4a4057; --brand-rgb: 230, 220, 243;
+  --income: #c6e5d2; --expense: #ffcbbf; --danger: #ffbcbc;
   --shadow: none; color-scheme: dark;
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
