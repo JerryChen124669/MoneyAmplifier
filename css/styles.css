@@ -1,4 +1,4 @@
-/* MoneyAmplifier – minimal Morandi theme: dusty, low-saturation greys with warm undertones. Change the tokens below to re-theme the whole app. */
+/* MoneyAmplifier – minimal Morandi theme: light = dusty blue, dark = dusty purple. Change the tokens below to re-theme the whole app. */
 @font-face {
   font-family: 'Nunito';
   font-style: normal;
@@ -8,20 +8,20 @@
 }
 
 :root {
-  --bg: #f1ede7;
-  --surface: #f9f7f3;
-  --text: #4b4640;
-  --muted: #8e877e;
-  --line: #e0d9cf;
-  --brand: #8d7b6c;
-  --brand-soft: #e8e1d8;
-  --on-brand: #faf8f4;
-  --income: #7f9a86;
-  --expense: #b8786f;
-  --danger: #b0645b;
+  --bg: #d8e0e8;
+  --surface: #e9eef3;
+  --text: #38424d;
+  --muted: #66747f;
+  --line: #c3cdd7;
+  --brand: #5f7a93;
+  --brand-soft: #c9d5e0;
+  --on-brand: #f4f7fa;
+  --income: #6f9684;
+  --expense: #b0777c;
+  --danger: #a65f66;
   --radius: 16px;
   --shadow: none;
-  --brand-rgb: 141, 123, 108;
+  --brand-rgb: 95, 122, 147;
   
   --tabbar-h: 62px;
   color-scheme: light;
@@ -29,16 +29,16 @@
 /* dark theme: follows the phone unless the user picked light/dark (data-theme on <html>, see js/theme.js) */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #272522; --surface: #312e2a; --text: #ebe5dc; --muted: #a39b90; --line: #46423c;
-    --brand: #c0aa97; --brand-soft: #413b35; --on-brand: #272522; --brand-rgb: 192, 170, 151;
-    --income: #a2bca9; --expense: #d3a199; --danger: #d89b92;
+    --bg: #2a2733; --surface: #353142; --text: #e8e3ef; --muted: #a8a1b5; --line: #4a4558;
+    --brand: #b7a8cc; --brand-soft: #443e55; --on-brand: #2a2733; --brand-rgb: 183, 168, 204;
+    --income: #9fbfae; --expense: #d4a1aa; --danger: #d99ba3;
     --shadow: none; color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #272522; --surface: #312e2a; --text: #ebe5dc; --muted: #a39b90; --line: #46423c;
-  --brand: #c0aa97; --brand-soft: #413b35; --on-brand: #272522; --brand-rgb: 192, 170, 151;
-  --income: #a2bca9; --expense: #d3a199; --danger: #d89b92;
+  --bg: #2a2733; --surface: #353142; --text: #e8e3ef; --muted: #a8a1b5; --line: #4a4558;
+  --brand: #b7a8cc; --brand-soft: #443e55; --on-brand: #2a2733; --brand-rgb: 183, 168, 204;
+  --income: #9fbfae; --expense: #d4a1aa; --danger: #d99ba3;
   --shadow: none; color-scheme: dark;
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -68,7 +68,7 @@ svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width:
   position: fixed; left: 0; right: 0; margin: 0 auto; bottom: calc(env(safe-area-inset-bottom) + 10px); z-index: 10;
   width: min(calc(100vw - 24px), 420px); height: var(--tabbar-h);
   display: grid; grid-template-columns: repeat(5, 1fr); align-items: center;
-  background: var(--surface); border: 1px solid var(--line); border-radius: 22px; box-shadow: 0 4px 16px rgba(60, 50, 40, .10);
+  background: var(--surface); border: 1px solid var(--line); border-radius: 22px; box-shadow: 0 4px 16px rgba(40, 50, 65, .12);
 }
 .tabbar a {
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; height: 100%;
@@ -135,7 +135,7 @@ details.stmt summary::-webkit-details-marker { display: none; }
 .month-nav .month-label span { color: var(--brand); }
 
 /* month picker pop-up */
-.sheet-backdrop { position: fixed; inset: 0; z-index: 30; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(50, 45, 40, .42); }
+.sheet-backdrop { position: fixed; inset: 0; z-index: 30; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(35, 40, 52, .45); }
 .sheet { width: 100%; max-width: 380px; background: var(--surface); border-radius: 20px; padding: 18px; border: 1px solid var(--line); box-shadow: 0 12px 32px rgba(0, 0, 0, .18); }
 .sheet-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
 .sheet-head strong { font-size: 1.25rem; font-weight: 800; }
